@@ -14,7 +14,6 @@
   .heart { position: absolute; bottom: -10vh; color: rgba(255, 105, 180, 0.6); font-size: 24px; animation: floatUp 10s linear infinite; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-110vh) scale(1.5); opacity: 0; } }
   
-  /* Tarjetas con scroll por si el texto es muy largo en celular */
   .card { 
     background: rgba(255, 255, 255, 0.1); 
     backdrop-filter: blur(10px); 
@@ -41,7 +40,6 @@
   h2 { margin-top: 0; color: #ffb6c1; font-size: 26px; }
   p { font-size: 17px; line-height: 1.6; color: #f0f0f0; }
   
-  /* Estilo para la barra de scroll en las tarjetas */
   .card::-webkit-scrollbar { width: 6px; }
   .card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 10px; }
 </style>
@@ -50,42 +48,42 @@
   <div class="stars"></div>
   <div class="hearts" id="hearts-container"></div>
   
-  <!-- CARTA 1: INTRODUCCIÓN -->
+  <!-- CARTA 1 -->
   <div class="card active" id="card1">
     <h2>Nuestro primer año nuevo 🎆</h2>
     <p>Hoy celebramos nuestro primer año nuevo juntos. Para el mundo puede parecer poco tiempo, pero para mí ha sido el año más transformador de mi vida. Desde que llegaste, mis días tienen un color diferente y mi corazón late con un propósito que antes no conocía. Bienvenida a este momento...</p>
     <button onclick="nextCard(2)">Continuar ❤️</button>
   </div>
 
-  <!-- CARTA 2: DIFERENCIAS Y AMOR REAL -->
+  <!-- CARTA 2 -->
   <div class="card" id="card2">
     <h2>Aun así, te amo</h2>
     <p>Quiero que sepas que estoy profundamente agradecido de tenerte a mi lado. No te amo a pesar de nuestras diferencias y conflictos, te amo <em>incluyéndolos</em>. Porque somos dos personas reales, imperfectas, que eligen quedarse y luchar por lo que tienen cada día. Y yo te elijo a ti, con todo lo que eres, aun así, siempre.</p>
     <button onclick="nextCard(3)">Continuar ❤️</button>
   </div>
 
-  <!-- CARTA 3: MOMENTOS SIMPLES -->
+  <!-- CARTA 3 -->
   <div class="card" id="card3">
     <h2>Lo simple se vuelve mágico</h2>
     <p>Me encanta salir contigo. Y no hablo de grandes viajes o cenas lujosas. Hablo de cuando salimos a comer un simple sándwich, de cuando manejamos sin rumbo fijo, de cuando nos quedamos en casa en pijama. Contigo, hasta lo más cotidiano y simple se convierte en mi momento extraordinario favorito.</p>
     <button onclick="nextCard(4)">Continuar ❤️</button>
   </div>
 
-  <!-- CARTA 4: SUS DETALLES -->
+  <!-- CARTA 4 -->
   <div class="card" id="card4">
     <h2>Cada detalle tuyo</h2>
     <p>A veces te miro y me pregunto qué hice para merecer tu energía. Me encanta tu forma de reír, cómo se te iluminan los ojos cuando algo te apasiona, e incluso cómo frunces el ceño cuando estás concentrada. Cada pequeño detalle tuyo se ha vuelto mi lugar seguro en el mundo.</p>
     <button onclick="nextCard(5)">Continuar ❤️</button>
   </div>
 
-  <!-- CARTA 5: CRECIMIENTO -->
+  <!-- CARTA 5 -->
   <div class="card" id="card5">
     <h2>Crecer juntos</h2>
     <p>Sé que no somos perfectos. Sé que a veces chocamos, que nos lastimamos sin querer y que hay días grises. Pero quiero que sepas que mi compromiso no es ser perfecto, sino ser tuyo. Es aprender a pedir perdón, a escucharte y a construir un amor que sea más fuerte que cualquier obstáculo.</p>
     <button onclick="nextCard(6)">Continuar ❤️</button>
   </div>
 
-  <!-- CARTA 6: DESEO DE MEDIANOCHE -->
+  <!-- CARTA 6 -->
   <div class="card" id="card6">
     <h2>Mi deseo de medianoche 🕛</h2>
     <p>Cuando el reloj marque las doce y el cielo se llene de luces, mi único deseo no será para mí, será para nosotros. Mi deseo de medianoche es despertar el primero de enero a tu lado, y seguir despertando a tu lado el resto de mi vida. Quiero otro año, y otro, y otro más a tu lado.</p>
@@ -156,10 +154,13 @@
       const razon = document.getElementById('razon-input').value;
       document.getElementById('loading-msg').style.display = 'block';
       const fecha = new Date().toLocaleString();
+      const textoRazon = razon === '' ? 'No escribió nada' : razon;
       
+      // Enviamos tanto 'razon' como 'motivo' para asegurar que llegue a tu correo
       const templateParams = {
         respuesta: respuestaFinal,
-        razon: razon === '' ? 'No escribió nada' : razon,
+        razon: textoRazon,
+        motivo: textoRazon,
         fecha: fecha
       };
 
