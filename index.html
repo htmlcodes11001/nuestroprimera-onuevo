@@ -13,53 +13,115 @@
   .hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
   .heart { position: absolute; bottom: -10vh; color: rgba(255, 105, 180, 0.6); font-size: 24px; animation: floatUp 10s linear infinite; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-110vh) scale(1.5); opacity: 0; } }
-  .card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 30px; max-width: 400px; text-align: center; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); border: 1px solid rgba(255, 255, 255, 0.18); display: none; animation: fadeIn 1s ease; }
+  
+  /* Tarjetas con scroll por si el texto es muy largo en celular */
+  .card { 
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(10px); 
+    border-radius: 20px; 
+    padding: 30px; 
+    max-width: 450px; 
+    width: 90%;
+    text-align: center; 
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); 
+    border: 1px solid rgba(255, 255, 255, 0.18); 
+    display: none; 
+    animation: fadeIn 1s ease; 
+    box-sizing: border-box; 
+    max-height: 85vh; 
+    overflow-y: auto; 
+  }
   .card.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  button { background: #ff4b6e; color: white; border: none; padding: 12px 24px; border-radius: 50px; font-size: 18px; cursor: pointer; margin: 10px; transition: transform 0.2s; }
+  
+  button { background: #ff4b6e; color: white; border: none; padding: 14px 28px; border-radius: 50px; font-size: 18px; cursor: pointer; margin: 15px 5px 5px 5px; transition: transform 0.2s; font-weight: bold; }
   button:hover { transform: scale(1.05); background: #ff2e56; }
-  input { width: 80%; padding: 12px; border-radius: 10px; border: none; margin-top: 15px; text-align: center; font-size: 16px; }
-  .loading { font-size: 14px; color: #ffd700; margin-top: 10px; display: none; }
+  textarea { width: 100%; padding: 15px; border-radius: 15px; border: none; margin-top: 15px; text-align: center; font-size: 16px; resize: none; height: 120px; font-family: inherit; box-sizing: border-box; }
+  .loading { font-size: 14px; color: #ffd700; margin-top: 15px; display: none; }
+  h2 { margin-top: 0; color: #ffb6c1; font-size: 26px; }
+  p { font-size: 17px; line-height: 1.6; color: #f0f0f0; }
+  
+  /* Estilo para la barra de scroll en las tarjetas */
+  .card::-webkit-scrollbar { width: 6px; }
+  .card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 10px; }
 </style>
 </head>
 <body>
   <div class="stars"></div>
   <div class="hearts" id="hearts-container"></div>
   
+  <!-- CARTA 1: INTRODUCCIÓN -->
   <div class="card active" id="card1">
-    <h2>Aun así, te amo</h2>
-    <p>Estoy profundamente agradecido de tenerte a mi lado. A pesar de nuestras diferencias y conflictos, mi amor por ti solo se hace más fuerte cada día.</p>
+    <h2>Nuestro primer año nuevo 🎆</h2>
+    <p>Hoy celebramos nuestro primer año nuevo juntos. Para el mundo puede parecer poco tiempo, pero para mí ha sido el año más transformador de mi vida. Desde que llegaste, mis días tienen un color diferente y mi corazón late con un propósito que antes no conocía. Bienvenida a este momento...</p>
     <button onclick="nextCard(2)">Continuar ❤️</button>
   </div>
 
+  <!-- CARTA 2: DIFERENCIAS Y AMOR REAL -->
   <div class="card" id="card2">
-    <h2>Contigo, hasta lo simple es extraordinario</h2>
-    <p>Me encanta salir contigo, aunque sea solo a comer un sándwich. Cualquier momento a tu lado se convierte en mi lugar favorito en el mundo.</p>
+    <h2>Aun así, te amo</h2>
+    <p>Quiero que sepas que estoy profundamente agradecido de tenerte a mi lado. No te amo a pesar de nuestras diferencias y conflictos, te amo <em>incluyéndolos</em>. Porque somos dos personas reales, imperfectas, que eligen quedarse y luchar por lo que tienen cada día. Y yo te elijo a ti, con todo lo que eres, aun así, siempre.</p>
     <button onclick="nextCard(3)">Continuar ❤️</button>
   </div>
 
+  <!-- CARTA 3: MOMENTOS SIMPLES -->
   <div class="card" id="card3">
-    <h2>Mi deseo de mediana noche</h2>
-    <p>Mi único deseo para este año nuevo es tener otro año más a tu lado, construyendo recuerdos y creciendo juntos.</p>
+    <h2>Lo simple se vuelve mágico</h2>
+    <p>Me encanta salir contigo. Y no hablo de grandes viajes o cenas lujosas. Hablo de cuando salimos a comer un simple sándwich, de cuando manejamos sin rumbo fijo, de cuando nos quedamos en casa en pijama. Contigo, hasta lo más cotidiano y simple se convierte en mi momento extraordinario favorito.</p>
     <button onclick="nextCard(4)">Continuar ❤️</button>
   </div>
 
+  <!-- CARTA 4: SUS DETALLES -->
   <div class="card" id="card4">
-    <h2>¿Me amas?</h2>
+    <h2>Cada detalle tuyo</h2>
+    <p>A veces te miro y me pregunto qué hice para merecer tu energía. Me encanta tu forma de reír, cómo se te iluminan los ojos cuando algo te apasiona, e incluso cómo frunces el ceño cuando estás concentrada. Cada pequeño detalle tuyo se ha vuelto mi lugar seguro en el mundo.</p>
+    <button onclick="nextCard(5)">Continuar ❤️</button>
+  </div>
+
+  <!-- CARTA 5: CRECIMIENTO -->
+  <div class="card" id="card5">
+    <h2>Crecer juntos</h2>
+    <p>Sé que no somos perfectos. Sé que a veces chocamos, que nos lastimamos sin querer y que hay días grises. Pero quiero que sepas que mi compromiso no es ser perfecto, sino ser tuyo. Es aprender a pedir perdón, a escucharte y a construir un amor que sea más fuerte que cualquier obstáculo.</p>
+    <button onclick="nextCard(6)">Continuar ❤️</button>
+  </div>
+
+  <!-- CARTA 6: DESEO DE MEDIANOCHE -->
+  <div class="card" id="card6">
+    <h2>Mi deseo de medianoche 🕛</h2>
+    <p>Cuando el reloj marque las doce y el cielo se llene de luces, mi único deseo no será para mí, será para nosotros. Mi deseo de medianoche es despertar el primero de enero a tu lado, y seguir despertando a tu lado el resto de mi vida. Quiero otro año, y otro, y otro más a tu lado.</p>
+    <button onclick="nextCard(7)">Continuar ❤️</button>
+  </div>
+
+  <!-- CARTA 7: PREGUNTA -->
+  <div class="card" id="card7">
+    <h2>Solo me queda una pregunta...</h2>
+    <p>Después de todo lo que hemos vivido y todo lo que nos falta vivir, después de las risas, los sándwiches y las reconciliaciones...</p>
+    <h2 style="margin-top: 20px; font-size: 32px;">¿Me amas?</h2>
     <div id="botones-respuesta">
-      <button onclick="sendResponse('Sí, te amo con todo mi corazón 💖', '')">Sí 💖</button>
-      <button onclick="showMotivo()">No</button>
+      <button onclick="chooseAnswer('Sí, te amo con todo mi corazón 💖')">Sí 💖</button>
+      <button onclick="chooseAnswer('No')">No</button>
     </div>
-    <div id="motivo-box" style="display:none; margin-top:15px;">
-      <input type="text" id="motivo-input" placeholder="Cuéntame por qué (opcional)">
-      <br><br>
-      <button onclick="sendResponse('No', document.getElementById('motivo-input').value)">Enviar</button>
-    </div>
+  </div>
+
+  <!-- CARTA 8: EL PORQUÉ -->
+  <div class="card" id="card8">
+    <h2 id="titulo-razon">¿Por qué?</h2>
+    <p id="subtitulo-razon">Cuéntame...</p>
+    <textarea id="razon-input" placeholder="Escribe aquí lo que sientes..."></textarea>
+    <br>
+    <button onclick="submitFinal()">Enviar ❤️</button>
     <div id="loading-msg" class="loading">Enviando tu respuesta con mucho amor... ⏳</div>
+  </div>
+
+  <!-- CARTA 9: FINAL -->
+  <div class="card" id="card9">
+    <h2 id="titulo-final"></h2>
+    <p id="texto-final"></p>
   </div>
 
   <script>
     emailjs.init("AwmJqtl3wpYT3_JV0");
+    let respuestaFinal = '';
 
     for(let i=0; i<15; i++) {
       let h = document.createElement('div');
@@ -76,39 +138,49 @@
       document.getElementById('card' + n).classList.add('active');
     }
 
-    function showMotivo() {
-      document.getElementById('botones-respuesta').style.display = 'none';
-      document.getElementById('motivo-box').style.display = 'block';
+    function chooseAnswer(resp) {
+      respuestaFinal = resp;
+      document.getElementById('card7').classList.remove('active');
+      document.getElementById('card8').classList.add('active');
+      
+      if(resp.includes('Sí')) {
+        document.getElementById('titulo-razon').innerText = '¿Por qué me amas? 🥰';
+        document.getElementById('subtitulo-razon').innerText = 'Me encantaría saber qué hace especial nuestro amor para ti.';
+      } else {
+        document.getElementById('titulo-razon').innerText = '¿Por qué no? 💔';
+        document.getElementById('subtitulo-razon').innerText = 'Entiendo. Si quieres, cuéntame tu motivo para poder entender y respetar tu sentir.';
+      }
     }
 
-    function sendResponse(respuesta, motivo) {
+    function submitFinal() {
+      const razon = document.getElementById('razon-input').value;
       document.getElementById('loading-msg').style.display = 'block';
-      document.getElementById('botones-respuesta').style.display = 'none';
-      document.getElementById('motivo-box').style.display = 'none';
-
       const fecha = new Date().toLocaleString();
       
       const templateParams = {
-        respuesta: respuesta,
-        motivo: motivo === '' ? 'No especificó motivo' : motivo,
-        fecha: fecha,
-        email: 'osculord124@gmail.com'
+        respuesta: respuestaFinal,
+        razon: razon === '' ? 'No escribió nada' : razon,
+        fecha: fecha
       };
 
       emailjs.send('service_by77jtd', 'template_j1qexju', templateParams)
         .then(function() {
           document.getElementById('loading-msg').style.display = 'none';
-          const card4 = document.getElementById('card4');
-          if(respuesta.includes('Sí')) {
-            card4.innerHTML = "<h2>¡Yo también te amo con todo mi corazón! 💖</h2><p>Gracias por hacerme la persona más feliz del mundo.</p>";
+          document.getElementById('card8').classList.remove('active');
+          document.getElementById('card9').classList.add('active');
+          
+          if(respuestaFinal.includes('Sí')) {
+            document.getElementById('titulo-final').innerText = '¡Yo también te amo! 💖';
+            document.getElementById('texto-final').innerText = 'Gracias por hacerme la persona más feliz del mundo. ¡Feliz año nuevo, mi amor!';
             confetti({ particleCount: 300, spread: 120, origin: { y: 0.6 } });
           } else {
-            card4.innerHTML = "<h2>Respeto tu sentir 🫂</h2><p>Aunque me duela, siempre te cuidaré y agradeceré el tiempo juntos. Gracias por tu honestidad.</p>";
+            document.getElementById('titulo-final').innerText = 'Respeto tu sentir 🫂';
+            document.getElementById('texto-final').innerText = 'Aunque me duela, siempre te cuidaré y agradeceré el tiempo juntos. Gracias por tu honestidad.';
           }
         })
         .catch(function(error) {
           document.getElementById('loading-msg').style.display = 'none';
-          alert("Hubo un pequeño error de conexión. Por favor, inténtalo de nuevo.");
+          alert("Hubo un error de conexión. Por favor, inténtalo de nuevo.");
           console.log('FAILED...', error);
         });
     }
